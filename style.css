@@ -1,4 +1,4 @@
-
+/*general specifications*/
 :root {
   /* Brand colors */
   --color-primary: #E96824;
@@ -36,9 +36,9 @@
 
   /* Shape */
   --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 20px;
-  --radius-xl: 28px;
+  --radius-md: 1rem;
+  --radius-lg: 2rem;
+  --radius-xl: 4rem;
   --radius-full: 999px;
 }
 *{
@@ -50,23 +50,49 @@ body{
     display: grid;
     background-color: var(--color-background);
     margin-top: 30px;
-    gap: 16px
+   
 }
 .my-btns {
     color: var(--color-surface);
     background-color: var(--color-surface-dark);
     border: 1px solid var(--color-border);
-    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+    box-shadow: var(--shadow-button);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.3s;
+
 }
 
 .my-btns:hover {
     background-color: var(--color-surface-dark-hover);
-    color: var(--color-surface);
+    color: white;  
     border-color: var(--color-border-strong);
+    box-shadow: var(--shadow-button-hover);
 }
 h1,h2,h3{
     color: var(--color-text-primary);
 }
+
+h1 {
+  font-size: 4rem;        
+  line-height: 1.1;       
+  font-weight: 700;       
+  letter-spacing: -0.02em;
+  margin-bottom: 1rem;    
+}
+.my-frame{
+    max-width: clamp(250px, 350px, 400px);
+    border-color: var(--color-border-strong);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    box-shadow: var(--shadow-card);
+    cursor: pointer;
+    border-style: solid;
+    border-radius: 16px;
+    border-width: 4px;
+}
+
+/*--------------------------------------------------------------------------*/
+
+/*header*/
 header{
     display: grid;
     max-width: 100%;
@@ -91,4 +117,17 @@ header{
 }
 .btn-container{
     justify-self: end;
+}
+
+/*--------------------------------------------------------------------------*/
+
+/*main*/
+
+/*--hero*/
+.hero{
+    background-color: var(--color-surface);
+    padding: var(--radius-xl);
+}
+.hero div{
+     gap: 200px;
 }
