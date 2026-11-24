@@ -1,0 +1,94 @@
+
+:root {
+  /* Brand colors */
+  --color-primary: #E96824;
+  --color-primary-hover: #e7926b;
+  --color-primary-active: #B94412;
+  --color-secondary: #FF9D45;
+  --color-accent: #F4C27A;
+
+  /* Backgrounds */
+  --color-background: #FFF8EF;
+  --color-surface: #FFF1DC;
+  --color-surface-raised: #FFFFFF;
+  --color-surface-dark: #24130F;
+  --color-surface-dark-hover: #41221B;
+
+  /* Typography */
+  --color-text-primary: #3B2117;
+  --color-text-secondary: #7a5d4e;
+  --color-text-muted: #A58A77;
+  --color-text-inverse: #FFFFFF;
+
+  /* Borders */
+  --color-border: #EBD8C3;
+  --color-border-strong: #D9B99B;
+
+  /* Feedback */
+  --color-success: #54834B;
+  --color-error: #C63D32;
+  --color-warning: #D99426;
+
+  /* Shadows */
+  --shadow-card: 0 8px 24px rgba(75, 37, 17, 0.08);
+  --shadow-button: 0 5px 14px rgba(233, 104, 36, 0.28);
+  --shadow-button-hover: 0 8px 22px rgba(233, 104, 36, 0.38);
+
+  /* Shape */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
+  --radius-full: 999px;
+}
+*{
+    margin: 0;
+    padding: 0;
+}
+
+body{
+    display: grid;
+    background-color: var(--color-background);
+    margin-top: 30px;
+    gap: 16px
+}
+.my-btns {
+    color: var(--color-surface);
+    background-color: var(--color-surface-dark);
+    border: 1px solid var(--color-border);
+    transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+.my-btns:hover {
+    background-color: var(--color-surface-dark-hover);
+    color: var(--color-surface);
+    border-color: var(--color-border-strong);
+}
+h1,h2,h3{
+    color: var(--color-text-primary);
+}
+header{
+    display: grid;
+    max-width: 100%;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    border-bottom: 1px solid #000000; 
+    padding-bottom: 10px;
+
+}
+.navigation ul{
+    list-style: none;
+}
+.navigation a{
+    text-decoration-color: transparent;
+    color: var(--color-text-primary);
+    transition: color 0.25s, text-decoration-color 0.25s;
+    font-weight: 600;
+}
+.navigation a:hover{
+    text-decoration-color: var(--color-primary-hover);
+    color: var(--color-primary-hover);
+}
+.btn-container{
+    justify-self: end;
+}
