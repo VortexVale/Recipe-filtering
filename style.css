@@ -131,7 +131,10 @@ h1 {
     outline-offset: -1px;    /* negative offset draws the outline inside the image */
 }
 
-
+.card h4{
+    font-size: 1.1rem;
+    margin-bottom: 4px;
+}
 
 /*--------------------------------------------------------------------------*/
 
