@@ -33,6 +33,7 @@
   --shadow-card: 0 8px 24px rgba(75, 37, 17, 0.08);
   --shadow-button: 0 5px 14px rgba(233, 104, 36, 0.28);
   --shadow-button-hover: 0 8px 22px rgba(233, 104, 36, 0.38);
+  --shadow-card-hover: 0 14px 32px rgba(75, 37, 17, 0.16);
 
   /* Shape */
   --radius-sm: 8px;
@@ -40,6 +41,8 @@
   --radius-lg: 2rem;
   --radius-xl: 4rem;
   --radius-full: 999px;
+
+  --frame-padding: 0.625rem;
 }
 *{
     margin: 0;
@@ -85,18 +88,50 @@ h1 {
   letter-spacing: -0.02em;
   margin-bottom: 1rem;    
 }
-.my-frame{
+.my-frame {
+    box-sizing: border-box;
+
+    width: 100%;
     max-width: clamp(250px, 50vw, 500px);
-    border-color: var(--color-border-strong);
-    overflow: hidden;
-    aspect-ratio: 4/3;
+
+    padding: var(--frame-padding);
+    background-color: var(--color-surface-raised);
+
+    border: 1px solid var(--color-border);
+
+    border-radius: var(--radius-md);
+
     box-shadow: var(--shadow-card);
     cursor: pointer;
-    border-style: solid;
-    border-radius: 16px;
-    border-width: 4px;
-    
+
 }
+
+.my-frame:hover {
+    box-shadow: var(--shadow-card-hover);
+    border-color: var(--color-border-strong);
+}
+
+.my-frame:focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 4px;
+}
+
+.my-frame img {
+    display: block;
+    width: 100%;
+    height: auto;            
+    aspect-ratio: 4 / 3;     
+    object-fit: cover;
+
+    /* NEW: concentric corners — outer radius minus border (1px) minus padding */
+    border-radius: calc(var(--radius-md) - var(--frame-padding) - 1px);
+
+    /* NEW: faint inner edge line that keeps light photos from blending into the white mat */
+    outline: 1px solid rgba(59, 33, 23, 0.12);
+    outline-offset: -1px;    /* negative offset draws the outline inside the image */
+}
+
+
 
 /*--------------------------------------------------------------------------*/
 
@@ -190,10 +225,111 @@ main{
     display: grid;
     grid-template-rows: auto;
     align-items: center;
-    justify-content: center;
 }
-.featured-dish img{
-    max-width: clamp(250px, 60vw, 1000px);
-    width: clamp(250px, 60vw, 1000px);
+.card-container{
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+}
+.filtering-options{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+
+    width: 100%;
+    padding: 20px 0;
+    margin-bottom: 15px;
+}
+
+.search-container{
+    display: flex;
+    align-items: center;
+
+    background-color: var(--color-surface-raised);
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-full);
+
+    padding: 5px 12px;
+    flex: 1;
+    max-width: 400px;
+
+    transition: border-color 0.3s;
+}
+
+.search-container:focus-within{
+    border-color: var(--color-primary);
+}
+
+.search-input{
+    border:none;
+    outline:none;
+    background: transparent;
+
+    padding: 8px;
+    width: 100%;
+
+    color: var(--color-text-primary);
+    font-size: 0.95rem;
+}
+
+.search-input::placeholder{
+    color: var(--color-text-muted);
+}
+
+.search-btn{
+    border: none;
+    background: transparent;
+    color: var(--color-primary);
+    font-size: 1.5rem;
+    cursor: pointer;
+}
+
+.filter-dropdown{
+    position: relative;
+}
+
+.filter-dropdown select{
+    appearance: none;
+    -webkit-appearance: none;
+
+    background-color: var(--color-surface-raised);
+    color: var(--color-text-primary);
+
+    border: 2px solid var(--color-border);
+    border-radius: var(--radius-full);
+
+    padding: 12px 40px 12px 18px;
+
+    font-size: 0.95;
+    font-weight: 500;
+    
+    cursor: pointer;
+    outline: none;
+
+    transition: border-color 0.3s, box-shadow 0.3s;
+
+}
+
+.filter-dropdown::after{
+    content: "v";
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-60%);
+
+    color: var(--color-primary);
+    font-size: 1.2rem;
+
+    pointer-events: none;
+}
+
+.filter-dropdown select:hover{
+    border-color: var(--color-primary-hover);
+}
+
+.filter-dropdown select:focus{
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(233, 104, 36, 0.12);
 }
 
