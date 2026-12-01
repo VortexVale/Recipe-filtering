@@ -24,20 +24,32 @@
     </header>
     <main>
         <section class="hero">
-            <div class=" d-flex align-items-center">
                 <div class="hero-left">
                     <h1>A <span style="color: var(--color-accent)">bite</span> you'll <br> never <span style="color: var(--color-primary);">forget</span>!</h1>
                     <p>A paradise for your taste buds! Our website features outworldly recipes that will make you forget your worst days!</p>
+                    <a class="btn my-btns" href="https://youtu.be/dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">Call us Now!</a>
                 </div>
                 <div class="hero-right">
-                    <img src="Images/cooking-hero.jpg" alt="cooking example" class="my-frame">
+                    <!-- CHANGE: Added image-wrapper to create a dedicated positioning
+                         container for the image and its overlay tag. -->
+                    <div class="image-wrapper">
+                    
+                        <img src="Images/cooking-hero.jpg"
+                             alt="image of some dish cooking"
+                             class="my-frame">
+                    
+                        <!-- CHANGE: Kept the tag inside image-wrapper so it can
+                             be positioned relative to the image. -->
+                        <p class="overlay-tag">featured dish</p>
+                    
+                    </div>
                 </div>
-            </div>
-            <a class="btn my-btns" href="https://youtu.be/dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">Call us Now!</a>
         </section>
-        
+        <section class="main-main">
+            
+        </section>
     </main>
-    <footer>
+    <footer>-
         
     </footer>
 </body>
