@@ -1,37 +1,31 @@
-const recipeCards = document.querySelectorAll(".card");
+const searchBar = document.querySelector(".search-input");
+const searchBtn = document.querySelector(".search-btn");
+const difficultyDrop = document.querySelector("#difficulty");
+const categoryDrop = document.querySelector("#category");
 
-const searchInput = document.querySelector(".search-input");
+const cards = document.querySelectorAll(".card")
 
-const searchButton = document.querySelector(".search-btn");
+function recipeFiltering(){
+    const searchValue = searchBar.value.trim().toLowerCase();
 
-const categoryDropdown = document.querySelector("#category");
-const difficultyDropdown = document.querySelector("#difficulty");
+    const selectedCategory = categoryDrop.value;
+    const selectedDifficulty = difficultyDrop.value;
 
-
-function filterRecipes() {
-    const searchValue = searchInput.value.trim().toLowerCase();
-
-    const selectedCategory = categoryDropdown.value;
-    const selectedDifficulty = difficultyDropdown.value;
-
-    recipeCards.forEach(function(card) {
-
+    cards.forEach(function(card){
         const recipeCategory = card.dataset.category;
         const recipeDifficulty = card.dataset.difficulty;
 
-        const recipeTitle = card.querySelector(".recipe-title").textContent;
+        const recipeTitle = card.querySelector(".recipe-title").textContent.toLowerCase();
 
-        const normalizedTitle = recipeTitle.toLowerCase();
+        const matchesSearch = recipeTitle.includes(searchValue);
 
-        const matchesSearch = normalizedTitle.includes(searchValue);
         const matchesCategory = 
         selectedCategory === "" ||
-        recipeCategory === selectedCategory;
+        selectedCategory === recipeCategory;
 
         const matchesDifficulty =
         selectedDifficulty === "" ||
-        recipeDifficulty === selectedDifficulty;
-
+        selectedDifficulty === recipeDifficulty;
 
         const shouldShow =
         matchesSearch &&
@@ -39,12 +33,10 @@ function filterRecipes() {
         matchesDifficulty;
 
         card.style.display = shouldShow ? "" : "none";
+
     });
+
 }
 
+searchBtn.addEventListener("click", recipeFiltering);
 
-searchButton.addEventListener("click", filterRecipes);
-
-categoryDropdown.addEventListener("change", filterRecipes);
-
-difficultyDropdown.addEventListener("change", filterRecipes);
